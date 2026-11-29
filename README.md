@@ -70,7 +70,7 @@ One scripted 5-turn conversation, run 3 times on 29 November 2026 with Nova Lite
 | Estimated cost per conversation | $0.00064 to $0.00065 |
 | Time to first visible text | 0.54 to 1.25 s |
 
-Costs are calculated from token counts at $0.065 per 1M input tokens and $0.26 per 1M output tokens. These prices come from third-party listings; check the [Amazon Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/) before relying on them. Latency depends on network and service load: a separate run had one turn take 6 s to show its first text.
+Costs are calculated from token counts at $0.065 per 1M input tokens and $0.26 per 1M output tokens. These are the on-demand rates in the AWS price list for `eu-north-1`, checked on 29 November 2026. Prices can change; see the [Amazon Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/). Latency depends on network and service load: a separate run had one turn take 6 s to show its first text.
 
 ## Known limitations
 

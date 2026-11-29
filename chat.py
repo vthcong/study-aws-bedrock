@@ -11,7 +11,7 @@ REGION = "eu-north-1"
 MODEL_ID = "eu.amazon.nova-lite-v1:0"
 SYSTEM = "You are a helpful assistant. Use facts the user told you earlier in this chat. Be brief."
 MAX_TOKENS = 500
-# USD per 1 million tokens: (input, output). UNVERIFIED, check the AWS pricing page.
+# USD per 1 million tokens: (input, output). checked against the AWS price list (eu-north-1) on 2026-11-29.
 PRICES = {MODEL_ID: (0.065, 0.26)}
 
 

@@ -2,7 +2,7 @@
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
-# USD per 1 million tokens: (input, output). UNVERIFIED, check the AWS pricing page.
+# USD per 1 million tokens: (input, output). checked against the AWS price list (eu-north-1) on 2026-11-29.
 INPUT_PRICE, OUTPUT_PRICE = 0.065, 0.26
 
 
