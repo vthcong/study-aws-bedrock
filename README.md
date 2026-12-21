@@ -10,7 +10,16 @@ A terminal chatbot built directly on the Amazon Bedrock Converse API, with no ag
 - Reports time to first token, token counts and estimated cost after every turn
 - Removes a failed or interrupted turn, so the history stays valid
 
-Code: [chatbot.py](chatbot.py) (chat loop, stream reader, cost meter), [tools.py](tools.py) (tools and safe runner), [test_chatbot.py](test_chatbot.py) (offline tests). Lesson notebooks are in [lessons/](lessons/).
+Code: [chatbot.py](src/chatbot.py) (chat loop, stream reader, cost meter), [tools.py](src/tools.py) (tools and safe runner), [test_chatbot.py](tests/test_chatbot.py) (offline tests). Lesson notebooks are in [lessons/](lessons/).
+
+## Layout
+
+| Folder | Contents |
+|---|---|
+| `src/` | The apps and the code they share |
+| `tests/` | Offline tests (no AWS calls) |
+| `lessons/` | Notebooks and sample documents, by week |
+| `.cache/` | Generated `*.index.json` files (ignored by git, safe to delete) |
 
 ## How to run it
 
@@ -18,10 +27,10 @@ You need Python 3.9 or later, an AWS account with access to Amazon Nova Lite, an
 
 ```
 pip install boto3 pytest
-python chatbot.py
+python src/chatbot.py
 ```
 
-The region and model are set at the top of `chatbot.py` (`eu-north-1`, `eu.amazon.nova-lite-v1:0`).
+The region and model are set at the top of `src/chatbot.py` (`eu-north-1`, `eu.amazon.nova-lite-v1:0`).
 
 | Command | Effect |
 |---|---|

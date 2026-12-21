@@ -1,6 +1,6 @@
 """Terminal chatbot on Amazon Bedrock with streaming and a cost meter.
 
-Run:  /opt/miniconda3/envs/AI/bin/python chat.py
+Run:  /opt/miniconda3/envs/AI/bin/python src/chat.py
 Commands:  /cost  /reset  /exit
 """
 import boto3

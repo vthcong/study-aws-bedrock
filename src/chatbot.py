@@ -1,6 +1,6 @@
 """Week 1 chatbot: Amazon Bedrock Converse with streaming, tool use and a cost meter.
 
-Run:  /opt/miniconda3/envs/AI/bin/python chatbot.py
+Run:  /opt/miniconda3/envs/AI/bin/python src/chatbot.py
 Commands:  /system [text]  /save  /cost  /reset  /exit
 """
 import json

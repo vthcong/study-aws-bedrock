@@ -1,6 +1,6 @@
 """Week 3 app: question answering over your own documents, with citations and a cost meter.
 
-Run:  /opt/miniconda3/envs/AI/bin/python rag.py [file or folder]
+Run:  /opt/miniconda3/envs/AI/bin/python src/rag.py [file or folder]
 Commands:  /sources  /cost  /reset  /exit
 
 Reads .md, .txt and .ipynb files. Their text is sent to Amazon Bedrock, so do not point it at
@@ -22,7 +22,8 @@ REGION = "eu-north-1"
 CHAT_ID = "eu.amazon.nova-lite-v1:0"
 EMBED_ID = "amazon.titan-embed-text-v2:0"
 EMBED_PRICE = 0.021  # USD per 1M tokens, AWS price list (eu-north-1), checked 2026-12-06
-DEFAULT_DOCS = Path(__file__).parent / "lessons" / "W3_rag" / "docs" / "handbook.md"
+ROOT = Path(__file__).parent.parent
+DEFAULT_DOCS = ROOT / "lessons" / "W3_rag" / "docs" / "handbook.md"
 
 SUFFIXES = {".md", ".txt", ".ipynb"}
 MAX_WORDS = 200  # a longer section is cut into pieces
@@ -182,6 +183,7 @@ def build_index(client, chunks, meter, index_path=None):
         vectors[key] = old.get(key) or vectors.get(key) or embed(client, text, meter)
         index.append({**chunk, "vector": vectors[key]})
     if index_path:  # only current chunks are written, so deleted text drops out
+        Path(index_path).parent.mkdir(exist_ok=True)
         Path(index_path).write_text(json.dumps({"model": EMBED_ID, "vectors": vectors}), encoding="utf-8")
     return index
 
@@ -264,7 +266,7 @@ def main(argv=None):
         sys.exit(f"No text found in {target} (reads {', '.join(sorted(SUFFIXES))}).")
 
     client, meter = make_client(), Meter()
-    index_path = Path(f"{target.stem}.index.json")  # ignored by git: *.index.json
+    index_path = ROOT / ".cache" / f"{target.stem}.index.json"  # ignored by git: *.index.json
     print(f"Indexing {len(chunks)} chunks from {target.name} ...")
     try:
         index = build_index(client, chunks, meter, index_path)
