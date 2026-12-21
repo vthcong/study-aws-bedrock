@@ -5,3 +5,4 @@
 .claude/settings.local.json
 *.pem
 .DS_Store
+*.index.json
