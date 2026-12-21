@@ -33,9 +33,11 @@ class Helpdesk:
 
     def lookup_invoice(self, invoice_id):
         invoice = self._own(invoice_id)
-        refunded = any(r["invoice_id"] == invoice_id for r in self.refunds)
-        return {"invoice_id": invoice_id, **{k: v for k, v in invoice.items() if k != "customer"},
-                "status": "refunded" if refunded else "paid"}
+        record = {"invoice_id": invoice_id, **{k: v for k, v in invoice.items() if k != "customer"}, "status": "paid"}
+        for refund in self.refunds:  # say which request it is, so the model can tell it apart from an old one
+            if refund["invoice_id"] == invoice_id:
+                record.update(status="refund_requested", refund_id=refund["refund_id"])
+        return record
 
     def request_refund(self, invoice_id, reason):
         invoice = self._own(invoice_id)

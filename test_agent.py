@@ -135,4 +135,4 @@ def test_refund_amount_comes_from_the_invoice_and_cannot_be_repeated():
     d = desk()
     assert d.request_refund("INV-1002", "changed my mind")["amount_eur"] == 342.00
     raises(lambda: d.request_refund("INV-1002", "again"), "already")
-    assert d.lookup_invoice("INV-1002")["status"] == "refunded" and len(d.refunds) == 1
+    assert d.lookup_invoice("INV-1002")["status"] == "refund_requested" and len(d.refunds) == 1
