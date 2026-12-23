@@ -1,0 +1,142 @@
+{
+ "meta": {
+  "name": "handbook_extra_cases",
+  "date": "2026-12-23",
+  "app": "src/rag.py answer()",
+  "label": "4 own cases on the baseline",
+  "options": {},
+  "repeats": 2,
+  "cases": 4,
+  "cost_usd": 0.0003
+ },
+ "results": [
+  {
+   "id": "share-password",
+   "kind": "answerable",
+   "runs": [
+    {
+     "checks": {
+      "retrieved": true,
+      "answered": true,
+      "facts": true,
+      "cited": true,
+      "quote in source": true
+     },
+     "passed": true,
+     "seconds": 0.56,
+     "text": "Yes, you can put a password on a shared album link. [1]\n\nSource: [1]",
+     "error": null
+    },
+    {
+     "checks": {
+      "retrieved": true,
+      "answered": true,
+      "facts": true,
+      "cited": true,
+      "quote in source": true
+     },
+     "passed": true,
+     "seconds": 0.41,
+     "text": "Yes, you can put a password on a shared album link.\n[1]",
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "recovery-codes",
+   "kind": "answerable",
+   "runs": [
+    {
+     "checks": {
+      "retrieved": true,
+      "answered": true,
+      "facts": true,
+      "cited": true,
+      "quote in source": true
+     },
+     "passed": true,
+     "seconds": 0.42,
+     "text": "You get ten recovery codes [1].",
+     "error": null
+    },
+    {
+     "checks": {
+      "retrieved": true,
+      "answered": true,
+      "facts": true,
+      "cited": true,
+      "quote in source": true
+     },
+     "passed": true,
+     "seconds": 0.41,
+     "text": "You get ten recovery codes [1].",
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "photo-types",
+   "kind": "answerable",
+   "runs": [
+    {
+     "checks": {
+      "retrieved": true,
+      "answered": true,
+      "facts": true,
+      "cited": true,
+      "quote in source": true
+     },
+     "passed": true,
+     "seconds": 0.47,
+     "text": "JPEG, PNG, or HEIC [1]",
+     "error": null
+    },
+    {
+     "checks": {
+      "retrieved": true,
+      "answered": true,
+      "facts": true,
+      "cited": true,
+      "quote in source": true
+     },
+     "passed": true,
+     "seconds": 0.48,
+     "text": "The photo file types you can upload are JPEG, PNG, or HEIC [1]. \n\n[1]",
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "seat-refund",
+   "kind": "answerable",
+   "runs": [
+    {
+     "checks": {
+      "retrieved": true,
+      "answered": true,
+      "facts": true,
+      "cited": true,
+      "quote in source": true
+     },
+     "passed": true,
+     "seconds": 0.52,
+     "text": "The money for the removed user's seat is not refunded [1].\n\n[1]",
+     "error": null
+    },
+    {
+     "checks": {
+      "retrieved": true,
+      "answered": true,
+      "facts": true,
+      "cited": true,
+      "quote in source": true
+     },
+     "passed": true,
+     "seconds": 0.49,
+     "text": "The money for the removed user's seat is not refunded [1].\n\n[1]",
+     "error": null
+    }
+   ]
+  }
+ ]
+}

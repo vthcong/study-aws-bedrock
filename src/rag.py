@@ -123,7 +123,7 @@ def load_chunks(target):
 
 def make_client():
     return boto3.client("bedrock-runtime", region_name=REGION,
-                        config=Config(retries={"max_attempts": 5, "mode": "adaptive"}))
+                        config=Config(retries={"max_attempts": 5, "mode": "adaptive"}, connect_timeout=10, read_timeout=60))
 
 
 class Meter:
